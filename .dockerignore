@@ -1,3 +1,10 @@
 .git
+.github
 .gitignore
 node_modules
+test
+lcov.info
+junit.xml
+megalinter-reports
+.env
+*.log

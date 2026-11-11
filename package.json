@@ -4,9 +4,16 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node -r dotenv/config server",
-    "watch": "nodemon -r dotenv/config server",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node -r dotenv/config server.js",
+    "watch": "nodemon -r dotenv/config server.js",
+    "lint": "prettier --write \"*.js\" \"test/**/*.js\"",
+    "lint:check": "prettier --check \"*.js\" \"test/**/*.js\"",
+    "lint:mega": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0",
+    "lint:mega:fix": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 --fix",
+    "lint:mega:changed": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 -e VALIDATE_ALL_CODEBASE=false",
+    "test:unit": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=junit --test-reporter-destination=junit.xml \"test/**/*.test.js\"",
+    "test": "npm run test:unit",
+    "check-and-build": "npm run lint:check && npm run test:unit"
   },
   "author": "hsldevcom",
   "license": "AGPL-3.0-only",
@@ -19,17 +26,11 @@
     "maplibre-gl": "3.1.0",
     "moment": "2.31.0"
   },
-  "resolutions": {
-    "body-parser": "1.20.3",
-    "path-to-regexp": "0.1.13",
-    "braces": "3.0.3",
-    "minimatch": "3.1.4",
-    "picomatch": "2.3.2",
-    "lodash": "4.18.1",
-    "brace-expansion": "1.1.18"
-  },
   "devDependencies": {
     "nodemon": "^3.0.1",
     "prettier": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

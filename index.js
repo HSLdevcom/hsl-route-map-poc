@@ -104,8 +104,8 @@ function renderRoute(route) {
   return `
     <div>
       <a href="${LINK_URL}/kuljettaja/map/?${line.lineId}[dateBegin]=${
-    line.dateBegin
-  }&${line.lineId}[dateEnd]=${line.dateEnd}">
+        line.dateBegin
+      }&${line.lineId}[dateEnd]=${line.dateEnd}">
         ${trimRouteId(route.routeId)} ${route.originFi} -> ${route.destinationFi}
       </a>
     </div>`
@@ -139,13 +139,13 @@ function fetchData(feature) {
     method: "POST",
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/json; charset=utf-8"
+      "Content-Type": "application/json; charset=utf-8",
     },
     body: JSON.stringify({
       queryName: feature.routeId ? "RouteQuery" : "StopQuery",
       query: feature.routeId ? ROUTE_QUERY : STOP_QUERY,
-      variables: feature
-    })
+      variables: feature,
+    }),
   })
     .then((res) => res.json())
     .then((res) => Object.assign({}, feature, res.data.data))
@@ -156,20 +156,20 @@ let map = new maplibregl.Map({
   container: "map",
   center: [24.9384, 60.1699],
   style: `style.json/${currentDate}`,
-  zoom: 10
+  zoom: 10,
 })
 let scale = new maplibregl.ScaleControl({
   maxWidth: 300,
-  unit: 'metric'
-});
+  unit: "metric",
+})
 
-map.addControl(scale);
+map.addControl(scale)
 
 var isFetching = false
 setOnClickEvent()
 
 function setOnClickEvent() {
-  map.on("click", function(e) {
+  map.on("click", function (e) {
     if (isFetching) {
       return
     }
@@ -190,10 +190,10 @@ function setOnClickEvent() {
             .queryRenderedFeatures([sw, ne])
             .filter((feature) => ["routes", "stops"].includes(feature.layer.source))
             .map((feature) => feature.properties),
-          JSON.stringify
+          JSON.stringify,
         ),
-        ["stopId", "routeId", "direction"]
-      ).map(fetchData)
+        ["stopId", "routeId", "direction"],
+      ).map(fetchData),
     ).then((features) => {
       isFetching = false
 
@@ -220,7 +220,7 @@ function setOnClickEvent() {
 
 function SearchControl() {}
 
-SearchControl.prototype.onAdd = function(map) {
+SearchControl.prototype.onAdd = function (map) {
   this._map = map
   this._container = document.createElement("div")
   this._container.innerHTML = `
@@ -232,14 +232,14 @@ SearchControl.prototype.onAdd = function(map) {
   return this._container
 }
 
-SearchControl.prototype.onRemove = function() {
+SearchControl.prototype.onRemove = function () {
   this._container.parentNode.removeChild(this._container)
   this._map = undefined
 }
 
 function DateControl() {}
 
-DateControl.prototype.onAdd = function(map) {
+DateControl.prototype.onAdd = function (map) {
   this._map = map
   this._container = document.createElement("div")
   this._container.innerHTML = `
@@ -295,21 +295,21 @@ datepicker("#datepicker", {
     input.value = `${newDate.getDate()}.${newDate.getMonth() + 1}.${newDate.getFullYear()}`
   },
   startDay: 1,
-  customDays: ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"]
+  customDays: ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"],
 })
 
 function search() {
   var val = document.getElementById("location-search").value
   if (val && val.length > 1) {
     var xmlHttp = new XMLHttpRequest()
-    xmlHttp.onreadystatechange = function() {
+    xmlHttp.onreadystatechange = function () {
       if (xmlHttp.readyState == 4 && xmlHttp.status == 200)
         searchCallback(xmlHttp.responseText)
     }
     var currentCenter = map.getCenter()
     var url =
       // `${DIGITRANSIT_URL}geocoding/v1/search?text=` +
-      `${DIGITRANSIT_URL.replace('cdn', 'api')}geocoding/v1/search?text=` + // dirty fix to handle the problem in digitransit cdn returning old results
+      `${DIGITRANSIT_URL.replace("cdn", "api")}geocoding/v1/search?text=` + // dirty fix to handle the problem in digitransit cdn returning old results
       val +
       "&size=1&focus.point.lat=" +
       currentCenter.lat +
@@ -335,13 +335,13 @@ function updateMap() {
     container: "map",
     center: [24.9384, 60.1699],
     style: `style.json/${momentDate}`,
-    zoom: 10
+    zoom: 10,
   })
   setOnClickEvent()
 }
 
 var elem = document.getElementById("location-search")
-elem.addEventListener("keypress", function(e) {
+elem.addEventListener("keypress", function (e) {
   if (e.keyCode == 13) {
     search()
   }
