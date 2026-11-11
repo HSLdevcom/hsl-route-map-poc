@@ -5,28 +5,34 @@ This app is a pretty simple map application, that shows the routes of selected d
 ## Installation and development
 
 Requirements
+
 - Node 24 (see `engines` in package.json)
 - npm
 
-Create your own apikey for Digitransit (https://portal-dev-api.digitransit.fi)
+Create your own apikey for Digitransit (<https://portal-dev-api.digitransit.fi>)
 Copy .env.local to .env and place your apikey to `DIGITRANSIT_APIKEY` variable.
 
 Install:
-```
+
+```sh
 npm install
 ```
 
 Start a development server:
-```
+
+```sh
 npm start
 ```
+
 or in auto-reload mode:
-```
+
+```sh
 npm run watch
 ```
 
 Lint and test (what CI runs):
-```
+
+```sh
 npm run check-and-build
 ```
 
